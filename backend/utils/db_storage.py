@@ -18,15 +18,11 @@ def create_stock(stock_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     stock_data: 包含date, code, name, comment, images的字典（不需要id）
     返回: 创建成功的记录字典，包含数据库自动生成的自增id
     """
-    print(f"[DEBUG] db_storage.create_stock 接收数据: {stock_data}")
     # 创建记录，返回自增ID
     stock_id = db.create_stock(stock_data)
-    print(f"[DEBUG] db_storage.create_stock 返回ID: {stock_id}")
     if stock_id:
         record = db.get_stock(stock_id)
-        print(f"[DEBUG] db_storage.create_stock 获取记录: {record}")
         return record
-    print(f"[ERROR] db_storage.create_stock 创建失败，stock_id为None")
     return None
 
 

@@ -189,7 +189,6 @@ function TradeForm({ onSubmit, stockRecords, tradeRecords, selectedDate, initial
         setHoldingQuantity('')
       }
     } catch (error) {
-      console.error('提交失败:', error)
       alert('提交失败，请重试')
     } finally {
       setUploading(false)

@@ -72,9 +72,9 @@ def create_stock_route():
                         try:
                             relative_path = save_image_file(file, date, code, idx)
                             image_paths.append(relative_path)
-                        except Exception as e:
-                            print(f"[ERROR] 保存图片失败: {e}")
+                        except Exception:
                             # 如果图片保存失败，继续处理其他图片
+                            pass
             
             stock_data = {
                 'date': date,
@@ -86,19 +86,15 @@ def create_stock_route():
         else:
             # JSON格式（兼容旧版本，但不再支持base64图片）
             data = request.get_json()
-            print(f"[DEBUG] 收到创建选股记录请求: {data}")
             
             if not data:
-                print("[ERROR] 请求体为空")
                 return jsonify({'error': '请求体不能为空'}), 400
             
             # 验证必填字段
             if not data.get('code') or not data.get('name'):
-                print(f"[ERROR] 必填字段缺失: code={data.get('code')}, name={data.get('name')}")
                 return jsonify({'error': '股票代码和名称不能为空'}), 400
             
             if not data.get('date'):
-                print(f"[ERROR] 日期字段缺失: date={data.get('date')}")
                 return jsonify({'error': '日期不能为空'}), 400
             
             # 如果传入了images，应该是文件路径列表，而不是base64
@@ -110,20 +106,13 @@ def create_stock_route():
                 'images': data.get('images', [])  # 应该是文件路径列表
             }
         
-        print(f"[DEBUG] 准备创建记录: {stock_data}")
-        
         record = create_stock(stock_data)
         
         if record:
-            print(f"[SUCCESS] 创建成功: {record}")
             return jsonify(record), 201
         else:
-            print("[ERROR] create_stock返回None")
-            return jsonify({'error': '创建失败，请查看后端日志'}), 500
+            return jsonify({'error': '创建失败'}), 500
     except Exception as e:
-        print(f"[ERROR] 创建选股记录异常: {e}")
-        import traceback
-        traceback.print_exc()
         return jsonify({'error': f'服务器错误: {str(e)}'}), 500
 
 
@@ -152,8 +141,8 @@ def update_stock_route(stock_id):
                         try:
                             relative_path = save_image_file(file, date, code, idx)
                             new_image_paths.append(relative_path)
-                        except Exception as e:
-                            print(f"[ERROR] 保存图片失败: {e}")
+                        except Exception:
+                            pass
             
             # 获取旧日期
             old_date = existing_record['date']
@@ -161,7 +150,6 @@ def update_stock_route(stock_id):
             
             # 如果日期改变了，需要移动现有图片文件
             if old_date != date and existing_images:
-                print(f"[DEBUG] 日期改变，移动图片: {old_date} -> {date}")
                 # 移动图片文件并更新路径
                 updated_image_paths = move_images_to_new_date(
                     existing_images,
@@ -205,7 +193,6 @@ def update_stock_route(stock_id):
             
             # 如果日期改变了，需要移动图片文件
             if old_date != new_date and existing_images:
-                print(f"[DEBUG] 日期改变，移动图片: {old_date} -> {new_date}")
                 # 移动图片文件并更新路径
                 updated_image_paths = move_images_to_new_date(
                     existing_images,
@@ -285,7 +272,4 @@ def get_image_route(image_path):
         
         return send_from_directory(directory, filename)
     except Exception as e:
-        print(f"[ERROR] 获取图片失败: {e}")
-        import traceback
-        traceback.print_exc()
         return jsonify({'error': '获取图片失败'}), 500

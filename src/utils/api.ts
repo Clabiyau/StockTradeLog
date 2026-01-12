@@ -34,7 +34,6 @@ async function apiRequest<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`
-  console.log(`[API] ${options.method || 'GET'} ${url}`, options.body ? JSON.parse(options.body as string) : '')
   
   try {
     const response = await fetch(url, {
@@ -45,22 +44,17 @@ async function apiRequest<T>(
       },
     })
 
-    console.log(`[API] Response status: ${response.status} ${response.statusText}`)
-
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({ error: `HTTP ${response.status} ${response.statusText}` }))
-      console.error('[API] Error response:', errorData)
       const error: any = new Error(errorData.error || `HTTP ${response.status}`)
       error.response = { data: errorData, status: response.status }
       throw error
     }
 
     const data = await response.json()
-    console.log('[API] Response data:', data)
     return data
   } catch (error: any) {
     if (error.name === 'TypeError' && error.message.includes('fetch')) {
-      console.error('[API] 网络错误，可能是后端服务未启动:', error)
       throw new Error('无法连接到后端服务，请确保后端服务正在运行在 http://localhost:5000')
     }
     throw error

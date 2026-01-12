@@ -67,7 +67,6 @@ def save_image_file(file, date: str, code: str, index: int) -> str:
     # 格式：日期/股票代码-序号.扩展名
     relative_path = f"{date}/{filename}"
     
-    print(f"[DEBUG] 图片保存成功: {relative_path}, 完整路径: {file_path}")
     return relative_path
 
 
@@ -102,11 +101,9 @@ def delete_image_file(relative_path: str) -> bool:
         full_path = get_image_full_path(relative_path)
         if os.path.exists(full_path):
             os.remove(full_path)
-            print(f"[DEBUG] 图片删除成功: {relative_path}")
             return True
         return False
-    except Exception as e:
-        print(f"[ERROR] 删除图片失败: {relative_path}, 错误: {e}")
+    except Exception:
         return False
 
 
@@ -149,7 +146,6 @@ def move_images_to_new_date(relative_paths: List[str], old_date: str, new_date: 
             old_full_path = get_image_full_path(old_relative_path)
             
             if not os.path.exists(old_full_path):
-                print(f"[WARNING] 图片文件不存在: {old_full_path}，跳过")
                 continue
             
             # 获取原文件的扩展名
@@ -174,10 +170,7 @@ def move_images_to_new_date(relative_paths: List[str], old_date: str, new_date: 
             new_relative_path = f"{new_date}/{new_filename}"
             new_paths.append(new_relative_path)
             
-            print(f"[DEBUG] 图片移动成功: {old_relative_path} -> {new_relative_path}")
-            
-        except Exception as e:
-            print(f"[ERROR] 移动图片失败: {old_relative_path}, 错误: {e}")
+        except Exception:
             # 如果移动失败，保留原路径
             new_paths.append(old_relative_path)
     
@@ -188,8 +181,7 @@ def move_images_to_new_date(relative_paths: List[str], old_date: str, new_date: 
             # 检查文件夹是否为空
             if not any(old_date_dir.iterdir()):
                 old_date_dir.rmdir()
-                print(f"[DEBUG] 删除空文件夹: {old_date_dir}")
-        except Exception as e:
-            print(f"[WARNING] 删除空文件夹失败: {old_date_dir}, 错误: {e}")
+        except Exception:
+            pass
     
     return new_paths

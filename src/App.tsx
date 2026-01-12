@@ -32,7 +32,6 @@ function App() {
       setRecords(loadedRecords)
       setTrades(loadedTrades)
     } catch (error) {
-      console.error('加载数据失败:', error)
       alert('加载数据失败，请检查后端服务是否运行')
     } finally {
       setLoading(false)
@@ -72,7 +71,7 @@ function App() {
             return [...otherTrades, ...dateTrades]
           })
         } catch (error) {
-          console.error('加载日期数据失败:', error)
+          // 静默处理错误
         }
       }
       // 延迟执行，确保 fetchData 先完成
@@ -92,7 +91,6 @@ function App() {
 
   const handleAddRecord = async (record: any) => {
     try {
-      console.log('[DEBUG] 准备添加记录:', record, '日期:', selectedDate)
       const imageFiles = record.imageFiles || []
       const newRecord = await api.createStock({
         ...record,
@@ -100,29 +98,24 @@ function App() {
         images: [], // 图片路径由后端返回
       }, imageFiles)
       if (newRecord) {
-        console.log('[SUCCESS] 添加成功:', newRecord)
         setRecords((prev) => [newRecord, ...prev])
       } else {
-        console.error('[ERROR] createStock返回null')
         alert('添加选股记录失败：服务器返回空结果')
       }
     } catch (error: any) {
-      console.error('[ERROR] 添加选股记录失败:', error)
       const errorMessage = error?.response?.data?.error || error?.message || '未知错误'
-      alert(`添加选股记录失败: ${errorMessage}\n\n请检查：\n1. 后端服务是否运行\n2. 浏览器控制台查看详细错误`)
+      alert(`添加选股记录失败: ${errorMessage}`)
     }
   }
 
   const handleUpdateRecord = async (id: number, record: any) => {
     try {
-      console.log('[DEBUG] 准备更新记录:', id, record)
       const imageFiles = record.imageFiles || []
       const updatedRecord = await api.updateStock(id, {
         ...record,
         images: record.images || [], // 现有图片路径
       }, imageFiles)
       if (updatedRecord) {
-        console.log('[SUCCESS] 更新成功:', updatedRecord)
         setRecords((prev) => prev.map((r) => (r.id === id ? updatedRecord : r)))
         // 如果日期改变了，需要重新加载数据以确保同步
         const oldRecord = records.find(r => r.id === id)
@@ -134,7 +127,6 @@ function App() {
         alert('更新选股记录失败')
       }
     } catch (error: any) {
-      console.error('[ERROR] 更新选股记录失败:', error)
       const errorMessage = error?.response?.data?.error || error?.message || '未知错误'
       alert(`更新选股记录失败: ${errorMessage}`)
     }
@@ -157,7 +149,6 @@ function App() {
         alert('删除失败')
       }
     } catch (error) {
-      console.error('删除选股记录失败:', error)
       alert('删除失败')
     }
   }
@@ -171,17 +162,14 @@ function App() {
         alert('添加交易记录失败')
       }
     } catch (error) {
-      console.error('添加交易记录失败:', error)
       alert('添加交易记录失败')
     }
   }
 
   const handleUpdateTrade = async (id: number, record: Omit<TradeRecord, 'id'>) => {
     try {
-      console.log('[DEBUG] 准备更新交易记录:', id, record)
       const updatedRecord = await api.updateTrade(id, record)
       if (updatedRecord) {
-        console.log('[SUCCESS] 更新成功:', updatedRecord)
         setTrades((prev) => prev.map((t) => (t.id === id ? updatedRecord : t)))
         // 如果日期改变了，需要重新加载数据以确保同步
         const oldRecord = trades.find(t => t.id === id)
@@ -193,7 +181,6 @@ function App() {
         alert('更新交易记录失败')
       }
     } catch (error: any) {
-      console.error('[ERROR] 更新交易记录失败:', error)
       const errorMessage = error?.response?.data?.error || error?.message || '未知错误'
       alert(`更新交易记录失败: ${errorMessage}`)
     }
@@ -210,7 +197,6 @@ function App() {
         alert('删除失败')
       }
     } catch (error) {
-      console.error('删除交易记录失败:', error)
       alert('删除失败')
     }
   }

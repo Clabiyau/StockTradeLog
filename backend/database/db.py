@@ -105,20 +105,13 @@ class Database:
         try:
             # 验证必填字段
             if 'date' not in stock_data or not stock_data['date']:
-                print(f"[ERROR] 创建选股记录失败: date字段缺失或为空")
-                print(f"[DEBUG] 接收到的数据: {stock_data}")
                 return None
             if 'code' not in stock_data or not stock_data['code']:
-                print(f"[ERROR] 创建选股记录失败: code字段缺失或为空")
-                print(f"[DEBUG] 接收到的数据: {stock_data}")
                 return None
             if 'name' not in stock_data or not stock_data['name']:
-                print(f"[ERROR] 创建选股记录失败: name字段缺失或为空")
-                print(f"[DEBUG] 接收到的数据: {stock_data}")
                 return None
             
             images_json = json.dumps(stock_data.get('images', []))
-            print(f"[DEBUG] 准备插入数据: date={stock_data['date']}, code={stock_data['code']}, name={stock_data['name']}")
             
             with self.get_connection() as conn:
                 cursor = conn.cursor()
@@ -133,17 +126,10 @@ class Database:
                     images_json
                 ))
                 stock_id = cursor.lastrowid
-                print(f"[SUCCESS] 创建选股记录成功，ID: {stock_id}")
                 return stock_id
-        except sqlite3.IntegrityError as e:
-            print(f"[ERROR] 创建选股记录失败（数据库约束错误）: {e}")
-            import traceback
-            traceback.print_exc()
+        except sqlite3.IntegrityError:
             return None
-        except Exception as e:
-            print(f"[ERROR] 创建选股记录失败: {e}")
-            import traceback
-            traceback.print_exc()
+        except Exception:
             return None
     
     def get_stock(self, stock_id: int) -> Optional[Dict[str, Any]]:
@@ -208,8 +194,7 @@ class Database:
                     stock_id
                 ))
                 return cursor.rowcount > 0
-        except Exception as e:
-            print(f"更新选股记录失败: {e}")
+        except Exception:
             return False
     
     def delete_stock(self, stock_id: int) -> bool:
@@ -219,8 +204,7 @@ class Database:
                 cursor = conn.cursor()
                 cursor.execute('DELETE FROM stocks WHERE id = ?', (stock_id,))
                 return cursor.rowcount > 0
-        except Exception as e:
-            print(f"删除选股记录失败: {e}")
+        except Exception:
             return False
     
     def create_trade(self, trade_data: Dict[str, Any]) -> Optional[int]:
@@ -242,11 +226,9 @@ class Database:
                     trade_data['amount']
                 ))
                 return cursor.lastrowid
-        except sqlite3.IntegrityError as e:
-            print(f"创建交易记录失败（外键约束）: {e}")
+        except sqlite3.IntegrityError:
             return None
-        except Exception as e:
-            print(f"创建交易记录失败: {e}")
+        except Exception:
             return None
     
     def get_trade(self, trade_id: int) -> Optional[Dict[str, Any]]:
@@ -319,8 +301,7 @@ class Database:
                     trade_id
                 ))
                 return cursor.rowcount > 0
-        except Exception as e:
-            print(f"更新交易记录失败: {e}")
+        except Exception:
             return False
     
     def delete_trade(self, trade_id: int) -> bool:
@@ -330,8 +311,7 @@ class Database:
                 cursor = conn.cursor()
                 cursor.execute('DELETE FROM trades WHERE id = ?', (trade_id,))
                 return cursor.rowcount > 0
-        except Exception as e:
-            print(f"删除交易记录失败: {e}")
+        except Exception:
             return False
     
     def get_stock_statistics(self, start_date: Optional[str] = None, end_date: Optional[str] = None) -> Dict[str, Any]:
@@ -407,7 +387,6 @@ class Database:
         try:
             # 验证必填字段
             if 'trade_id' not in evaluation_data:
-                print(f"[ERROR] 创建交易评价失败: trade_id字段缺失")
                 return None
             
             with self.get_connection() as conn:
@@ -421,13 +400,9 @@ class Database:
                     evaluation_data.get('reflection', '')
                 ))
                 return cursor.lastrowid
-        except sqlite3.IntegrityError as e:
-            print(f"创建交易评价失败（外键约束）: {e}")
+        except sqlite3.IntegrityError:
             return None
-        except Exception as e:
-            print(f"创建交易评价失败: {e}")
-            import traceback
-            traceback.print_exc()
+        except Exception:
             return None
     
     def get_evaluation(self, evaluation_id: int) -> Optional[Dict[str, Any]]:
@@ -467,8 +442,7 @@ class Database:
                     evaluation_id
                 ))
                 return cursor.rowcount > 0
-        except Exception as e:
-            print(f"更新交易评价失败: {e}")
+        except Exception:
             return False
     
     def delete_evaluation(self, evaluation_id: int) -> bool:
@@ -478,8 +452,7 @@ class Database:
                 cursor = conn.cursor()
                 cursor.execute('DELETE FROM trade_evaluations WHERE id = ?', (evaluation_id,))
                 return cursor.rowcount > 0
-        except Exception as e:
-            print(f"删除交易评价失败: {e}")
+        except Exception:
             return False
     
     def _row_to_dict(self, row: sqlite3.Row, json_fields: List[str] = None) -> Dict[str, Any]:
