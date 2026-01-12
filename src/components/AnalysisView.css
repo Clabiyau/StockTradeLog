@@ -1,0 +1,491 @@
+.analysis-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.analysis-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.date-range-selector {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.date-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-input-group label {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.date-input {
+  padding: 8px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.analysis-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty-state p {
+  font-size: 16px;
+}
+
+.date-group {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 20px;
+  border-left: 4px solid #667eea;
+}
+
+.date-title {
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.records-section {
+  margin-bottom: 20px;
+}
+
+.records-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  color: #667eea;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-item {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  transition: box-shadow 0.2s;
+}
+
+.record-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stock-item {
+  border-left: 3px solid #4caf50;
+}
+
+.trade-item {
+  border-left: 3px solid #ff9800;
+}
+
+.trade-item.buy-item {
+  border-left-color: #4caf50;
+}
+
+.trade-item.sell-item {
+  border-left-color: #ff5722;
+}
+
+.trade-type-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #4caf50;
+  color: white;
+}
+
+.sell-item .trade-type-badge {
+  background: #ff5722;
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.edit-btn-small,
+.delete-btn-small {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.edit-btn-small {
+  background: #667eea;
+  color: white;
+}
+
+.edit-btn-small:hover {
+  background: #5568d3;
+}
+
+.delete-btn-small {
+  background: #ff4444;
+  color: white;
+}
+
+.delete-btn-small:hover {
+  background: #cc0000;
+}
+
+.edit-form-container {
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  margin-top: 8px;
+}
+
+.edit-form-container h4 {
+  margin: 0 0 16px 0;
+  color: #667eea;
+  font-size: 16px;
+}
+
+.item-code {
+  color: #667eea;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.item-name {
+  color: #333;
+  font-size: 14px;
+}
+
+.trade-details {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.trade-details span {
+  color: #666;
+  font-size: 14px;
+}
+
+.trade-amount {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+.trade-amount.sell-amount {
+  color: #ff5722;
+}
+
+.stat-value.buy-value {
+  color: #4caf50;
+}
+
+.stat-value.sell-value {
+  color: #ff5722;
+}
+
+.item-comment {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 8px;
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+
+.item-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.item-images img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.item-images img:hover {
+  transform: scale(1.05);
+}
+
+/* 标签页样式 */
+.analysis-tabs {
+  display: flex;
+  gap: 12px;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-btn:hover {
+  color: #667eea;
+  background: #f5f5f5;
+}
+
+.tab-btn.active {
+  color: #667eea;
+  border-bottom-color: #667eea;
+  background: #f0f0ff;
+}
+
+/* 时间轴样式 */
+.timeline-container {
+  margin-bottom: 40px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -40px;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #667eea;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #667eea;
+  z-index: 2;
+}
+
+.timeline-line {
+  width: 2px;
+  height: calc(100% + 30px);
+  background: #e0e0e0;
+  margin-top: 4px;
+}
+
+.timeline-content {
+  padding-left: 20px;
+}
+
+.timeline-date {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.timeline-stocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.timeline-stock-badge {
+  padding: 6px 12px;
+  background: white;
+  border: 1px solid #667eea;
+  border-radius: 16px;
+  font-size: 14px;
+  color: #667eea;
+  font-weight: 500;
+}
+
+/* 选股详情区域 */
+.stocks-detail-section {
+  margin-top: 30px;
+}
+
+.section-title-main {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+/* 交易按股票聚类样式 */
+.trades-by-stock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stock-trade-group {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 20px;
+  border-left: 4px solid #667eea;
+}
+
+.stock-trade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stock-trade-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stock-code-large {
+  font-size: 24px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.stock-name-large {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+.stock-trade-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mini-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 8px;
+  min-width: 80px;
+}
+
+.mini-stat-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.mini-stat-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.trades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trade-date {
+  color: #999;
+  font-size: 14px;
+}

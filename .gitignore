@@ -1,0 +1,63 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python backend
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.py[cod]
+backend/.env
+backend/data/
+backend/uploads/
+backend/venv/
+backend/env/
+
+# 配置文件（包含敏感信息和绝对路径）
+backend/config.yaml
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 图片文件（用户上传的）
+**/images/
+D:/Data/stock_data/stock_project/images/
+
+# 日志文件
+**/log/
+D:/Data/stock_data/stock_project/log/
+
+# 数据目录
+D:/Data/stock_data/stock_project/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 操作系统文件
+Thumbs.db
+.DS_Store
