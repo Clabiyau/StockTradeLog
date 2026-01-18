@@ -96,23 +96,10 @@
   gap: 24px;
 }
 
-.input-content-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.input-view {
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-}
-
-.list-content-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-@media (max-width: 968px) {
-  .input-content-wrapper,
-  .list-content-wrapper {
-    grid-template-columns: 1fr;
-  }
 }
 
 .form-section,

@@ -22,7 +22,7 @@ def get_stocks_route():
         start_date = request.args.get('start_date')
         end_date = request.args.get('end_date')
         code = request.args.get('code')
-        
+
         records = get_stocks(
             date=date,
             start_date=start_date,

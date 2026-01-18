@@ -1,0 +1,228 @@
+.trade-timeline-container {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.timeline-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.timeline-legend {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.stock-legend {
+  background-color: #f59e0b;
+  border: 2px solid #d97706;
+}
+
+.legend-dot.buy-legend {
+  background-color: #10b981;
+  border: 2px solid #059669;
+}
+
+.legend-dot.sell-legend {
+  background-color: #ef4444;
+  border: 2px solid #dc2626;
+}
+
+.reset-btn {
+  padding: 8px 16px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.reset-btn:hover {
+  background: #5568d3;
+}
+
+.zoom-info {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.timeline-wrapper {
+  width: 100%;
+  overflow: auto;
+  position: relative;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+  min-height: 400px;
+  max-height: 600px;
+}
+
+.timeline-svg {
+  display: block;
+  min-width: 100%;
+  overflow: visible;
+}
+
+.timeline-ticks {
+  pointer-events: none;
+}
+
+.stock-line-group {
+  pointer-events: none;
+}
+
+.trade-event {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.trade-event circle {
+  transition: r 0.2s, opacity 0.2s;
+}
+
+.trade-event:hover circle {
+  r: 10;
+  opacity: 0.8;
+}
+
+.trade-tooltip {
+  position: absolute;
+  background: white;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  pointer-events: none;
+  min-width: 200px;
+  transform: translate(0, 0);
+}
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tooltip-code {
+  font-size: 16px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.tooltip-name {
+  font-size: 14px;
+  color: #333;
+}
+
+.tooltip-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+.tooltip-details div {
+  line-height: 1.6;
+}
+
+/* 滚动条样式 */
+.timeline-wrapper::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* vis-timeline tooltip 样式 */
+:deep(.vis-tooltip) {
+  background: white !important;
+  border: 2px solid #667eea !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  font-family: inherit !important;
+  max-width: 300px !important;
+}
+
+:deep(.vis-tooltip .tooltip-content) {
+  padding: 12px;
+}
+
+:deep(.vis-tooltip .tooltip-header) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+:deep(.vis-tooltip .tooltip-code) {
+  font-size: 16px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+:deep(.vis-tooltip .tooltip-name) {
+  font-size: 14px;
+  color: #333;
+}
+
+:deep(.vis-tooltip .tooltip-details) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+:deep(.vis-tooltip .tooltip-details div) {
+  line-height: 1.6;
+}
